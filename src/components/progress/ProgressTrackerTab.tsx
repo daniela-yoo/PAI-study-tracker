@@ -17,7 +17,7 @@ export function ProgressTrackerTab({ progress }: { progress: ReturnType<typeof u
       <div>
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-sm font-semibold">일일 수강 체크 매트릭스</h2>
-          <p className="text-xs text-muted-foreground">클릭 시 X → △ → O 순으로 상태가 전환됩니다</p>
+          <p className="text-xs text-muted-foreground">클릭 시 X → O → △ 순으로 상태가 전환됩니다</p>
         </div>
         {loading ? (
           <p className="text-sm text-muted-foreground">불러오는 중...</p>

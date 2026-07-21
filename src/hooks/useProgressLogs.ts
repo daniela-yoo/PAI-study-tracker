@@ -6,7 +6,7 @@ import { MEMBERS } from '@/data/members'
 import { CURRICULUM } from '@/data/curriculum'
 import type { ProgressStatus } from '@/types'
 
-const STATUS_CYCLE: ProgressStatus[] = ['X', '△', 'O']
+const STATUS_CYCLE: ProgressStatus[] = ['X', 'O', '△']
 
 function nextStatus(current: ProgressStatus): ProgressStatus {
   const idx = STATUS_CYCLE.indexOf(current)
