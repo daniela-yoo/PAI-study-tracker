@@ -67,7 +67,8 @@ export function useProgressLogs() {
       setStatusMap((prev) => ({ ...prev, [key]: updated }))
 
       if (isSupabaseConfigured) {
-        upsertProgressLog(memberId, chapterId, updated).catch(() => {
+        upsertProgressLog(memberId, chapterId, updated).catch((err) => {
+          console.error('progress_log 저장 실패 - member_id가 Supabase members 테이블과 일치하는지 확인하세요.', err)
           setStatusMap((prev) => ({ ...prev, [key]: current }))
         })
       }
