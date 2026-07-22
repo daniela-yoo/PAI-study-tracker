@@ -1,5 +1,6 @@
 import { MemberCard } from '@/components/progress/MemberCard'
 import { ProgressMatrixTable } from '@/components/progress/ProgressMatrixTable'
+import { WeeklyProgressDashboard } from '@/components/progress/WeeklyProgressDashboard'
 import { MEMBERS } from '@/data/members'
 import type { useProgressLogs } from '@/hooks/useProgressLogs'
 
@@ -12,6 +13,15 @@ export function ProgressTrackerTab({ progress }: { progress: ReturnType<typeof u
         {MEMBERS.map((member) => (
           <MemberCard key={member.id} member={member} completionRate={memberCompletionRate(member.id)} />
         ))}
+      </div>
+
+      <div>
+        <h2 className="mb-2 text-sm font-semibold">주차별 개인 진도율 대시보드</h2>
+        {loading ? (
+          <p className="text-sm text-muted-foreground">불러오는 중...</p>
+        ) : (
+          <WeeklyProgressDashboard progress={progress} />
+        )}
       </div>
 
       <div>

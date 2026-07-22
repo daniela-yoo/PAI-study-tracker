@@ -1,115 +1,92 @@
 import type { Chapter } from '@/types'
 
 /**
- * 실제 강의 커리큘럼(PDF 강의계획서) 기준 Part 1~13의 CH 목록.
- * "9주 완강 로드맵"(prd.md 4장)의 주차별 Part 그룹핑과 맞춰 각 CH에 주차를 배정한다.
+ * 실제 스터디 진행표 기준 9주차 커리큘럼(34개 체크 항목).
+ * Part12/13의 일부 챕터는 스터디에서 한 번에 묶어 체크하기로 해 하나의 행으로 합쳐져 있다
+ * (예: Part12-Ch1,2 → 나만의 주소 만들기 + 인터넷에 등록하기).
  */
-interface PartDef {
-  part: number
-  title: string
-  chapters: string[]
+export interface WeekInfo {
+  week: number
+  dateRange: string
 }
 
-const PARTS: PartDef[] = [
-  { part: 1, title: '바이브코딩의 기초', chapters: ['바이브코딩', '필수 용어 이해하기'] },
-  { part: 2, title: '실전 도구 익히기', chapters: ['Antigravity', 'Claude code'] },
-  { part: 3, title: '기획', chapters: ['기획의 중요성'] },
-  {
-    part: 4,
-    title: '유틸리티 서비스',
-    chapters: ['멀티 링크 프로필 페이지', '올인원 계산기', '집중 시간 트래커 캘린더'],
-  },
-  {
-    part: 5,
-    title: '업무 자동화 도구',
-    chapters: [
-      '쇼핑몰 리뷰 크롤링 자동화 봇',
-      '뉴스 수집 자동화 봇',
-      '미팅로그 에이전트',
-      '주식 기록 자동화',
-      '데이터 시각화 대시보드',
-    ],
-  },
-  {
-    part: 6,
-    title: '인터랙티브 웹',
-    chapters: [
-      '디자인의 중요성',
-      'AI studio',
-      '3D/마우스 반응형 웹사이트',
-      '인터랙티브 스크롤 웹사이트',
-      '이벤트 신청 랜딩페이지',
-    ],
-  },
-  { part: 7, title: '재미&게임', chapters: ['직장인 심리 테스트 게임', '나만의 캐릭터 챗봇'] },
-  { part: 8, title: '데이터베이스', chapters: ['정보 저장하기', '프로젝트와 연결하기'] },
-  { part: 9, title: '배포', chapters: ['세상 밖으로 출시하기'] },
-  { part: 10, title: 'CRM 서비스', chapters: ['기본 설정', 'CRM 서비스'] },
-  {
-    part: 11,
-    title: '지식 상품 판매 사이트 만들기',
-    chapters: ['디자인', '데이터베이스', '결제 및 배포'],
-  },
-  {
-    part: 12,
-    title: '운영하기',
-    chapters: ['나만의 주소 만들기', '인터넷에 등록하기', '데이터 분석하기', '에러 및 보안 설정하기'],
-  },
-  {
-    part: 13,
-    title: 'Claude Code를 OpenClaw처럼 쓰는 방법',
-    chapters: [
-      'AI Agent 봇이란?',
-      'Telegram 봇 생성하기',
-      '[미니 프로젝트 1] Youtube 요약 봇',
-      '[미니 프로젝트 2] 리서치 봇',
-      '[미니 프로젝트 3] 아침 브리핑 봇',
-      '[최종 프로젝트] Agent 팀 자율 개발',
-    ],
-  },
+export const WEEK_INFO: WeekInfo[] = [
+  { week: 1, dateRange: '6/29~7/3' },
+  { week: 2, dateRange: '7/6~7/10' },
+  { week: 3, dateRange: '7/13~7/17' },
+  { week: 4, dateRange: '7/20~7/24' },
+  { week: 5, dateRange: '7/27~7/31' },
+  { week: 6, dateRange: '8/3~8/7' },
+  { week: 7, dateRange: '8/10~8/14' },
+  { week: 8, dateRange: '8/17~8/21' },
+  { week: 9, dateRange: '8/24~8/28' },
 ]
 
-/** part -> 기본 주차. Part 5만 CH 인덱스에 따라 3주차/4주차로 나뉜다(아래 buildCurriculum 참고). */
-const PART_WEEK: Record<number, number> = {
-  1: 1,
-  2: 1,
-  3: 2,
-  4: 2,
-  6: 5,
-  7: 6,
-  8: 6,
-  9: 7,
-  10: 7,
-  11: 7,
-  12: 8,
-  13: 9,
+export function getWeekDateRange(week: number): string {
+  return WEEK_INFO.find((w) => w.week === week)?.dateRange ?? ''
 }
 
-function weekForChapter(part: number, chapterIndex: number): number {
-  if (part === 5) return chapterIndex < 3 ? 3 : 4 // CH01~03 -> 3주차, CH04~05 -> 4주차
-  return PART_WEEK[part]
+interface RawChapter {
+  week: number
+  part: number
+  ch: string
+  title: string
 }
+
+const RAW_CURRICULUM: RawChapter[] = [
+  { week: 1, part: 1, ch: '1', title: '바이브 코딩' },
+  { week: 1, part: 1, ch: '2', title: '필수 용어 이해하기' },
+  { week: 1, part: 2, ch: '1', title: 'Antigravity' },
+  { week: 1, part: 2, ch: '2', title: 'Claude Code' },
+  { week: 1, part: 3, ch: '1', title: '기획의 중요성' },
+
+  { week: 2, part: 4, ch: '1', title: '멀티 링크 프로필 페이지' },
+  { week: 2, part: 4, ch: '2', title: '올인원 계산기' },
+  { week: 2, part: 4, ch: '3', title: '집중 시간 트래커 캘린더' },
+
+  { week: 3, part: 5, ch: '1', title: '쇼핑몰 리뷰 크롤링 봇' },
+  { week: 3, part: 5, ch: '2', title: '뉴스 수집 자동화 봇' },
+
+  { week: 4, part: 5, ch: '3', title: '미팅로그 에이전트' },
+  { week: 4, part: 5, ch: '4', title: '주식 기록 자동화' },
+  { week: 4, part: 5, ch: '5', title: '데이터 시각화 대시보드' },
+
+  { week: 5, part: 6, ch: '1', title: '디자인의 중요성' },
+  { week: 5, part: 6, ch: '2', title: 'AI Studio' },
+  { week: 5, part: 6, ch: '3', title: '3D/마우스 반응형 웹사이트' },
+  { week: 5, part: 6, ch: '4', title: '인터랙티브 스크롤 웹사이트' },
+  { week: 5, part: 6, ch: '5', title: '이벤트 신청 랜딩페이지' },
+
+  { week: 6, part: 7, ch: '1', title: '직장인 심리 테스트 게임' },
+  { week: 6, part: 7, ch: '2', title: '나만의 캐릭터 챗봇' },
+  { week: 6, part: 8, ch: '1', title: '정보 저장하기' },
+  { week: 6, part: 8, ch: '2', title: '프로젝트와 연결하기' },
+
+  { week: 7, part: 9, ch: '1', title: '세상 밖으로 출시하기' },
+  { week: 7, part: 10, ch: '1', title: '기본 설정' },
+  { week: 7, part: 10, ch: '2', title: 'CRM 서비스' },
+
+  { week: 8, part: 11, ch: '1', title: '디자인 (PRD,프론트/백엔드,테스트)' },
+  { week: 8, part: 11, ch: '2', title: '데이터베이스' },
+  { week: 8, part: 11, ch: '3', title: '결제 및 배포' },
+  { week: 8, part: 12, ch: '1,2', title: '나만의 주소 만들기 + 인터넷에 등록하기' },
+  { week: 8, part: 12, ch: '3,4', title: '데이터 분석하기 + 에러,보안 설정하기' },
+
+  { week: 9, part: 13, ch: '1,2', title: 'AI Agent 봇이란? + Telegram 봇 생성' },
+  { week: 9, part: 13, ch: '3,4', title: 'Youtube 요약 봇 + 리서치 봇' },
+  { week: 9, part: 13, ch: '5', title: '아침 브리핑 봇' },
+  { week: 9, part: 13, ch: '6', title: 'Agent 팀 자율 개발' },
+]
 
 function buildCurriculum(): Chapter[] {
-  const chapters: Chapter[] = []
-  let order = 0
-
-  for (const partDef of PARTS) {
-    partDef.chapters.forEach((chapterTitle, idx) => {
-      const chNumber = idx + 1
-      order += 1
-      chapters.push({
-        id: `Part${partDef.part}-Ch${chNumber}`,
-        week: weekForChapter(partDef.part, idx),
-        part: partDef.part,
-        partLabel: `Part ${partDef.part}`,
-        title: `Part${partDef.part}.-Ch${chNumber}.${chapterTitle}`,
-        order,
-      })
-    })
-  }
-
-  return chapters
+  return RAW_CURRICULUM.map((item, idx) => ({
+    id: `Part${item.part}-Ch${item.ch.replace(/,/g, '_')}`,
+    week: item.week,
+    part: item.part,
+    partLabel: `Part ${item.part}`,
+    title: `Part${item.part}.-Ch${item.ch}.${item.title}`,
+    order: idx + 1,
+  }))
 }
 
 export const CURRICULUM: Chapter[] = buildCurriculum()

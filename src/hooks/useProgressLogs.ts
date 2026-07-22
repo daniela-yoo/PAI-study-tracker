@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { fetchAllProgressLogs, upsertProgressLog } from '@/lib/repositories/progress'
 import { isSupabaseConfigured } from '@/lib/supabase'
 import { MEMBERS } from '@/data/members'
-import { CURRICULUM } from '@/data/curriculum'
+import { CURRICULUM, getChaptersByWeek } from '@/data/curriculum'
 import type { ProgressStatus } from '@/types'
 
 const STATUS_CYCLE: ProgressStatus[] = ['X', 'O', '△']
@@ -90,6 +90,21 @@ export function useProgressLogs() {
     [getStatus]
   )
 
+  const memberWeekCompletionRate = useCallback(
+    (memberId: string, week: number): number => {
+      const chapters = getChaptersByWeek(week)
+      if (chapters.length === 0) return 0
+      const score = chapters.reduce((sum, chapter) => {
+        const status = getStatus(memberId, chapter.id)
+        if (status === 'O') return sum + 1
+        if (status === '△') return sum + 0.5
+        return sum
+      }, 0)
+      return Math.round((score / chapters.length) * 100)
+    },
+    [getStatus]
+  )
+
   const overallCompletionRate = useMemo(() => {
     if (MEMBERS.length === 0) return 0
     const total = MEMBERS.reduce((sum, member) => sum + memberCompletionRate(member.id), 0)
@@ -134,6 +149,7 @@ export function useProgressLogs() {
     getStatus,
     toggleStatus,
     memberCompletionRate,
+    memberWeekCompletionRate,
     overallCompletionRate,
     partStats,
   }

@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 
 import { StatusToggle } from '@/components/progress/StatusToggle'
 import { MEMBERS } from '@/data/members'
-import { WEEKS, getChaptersByWeek } from '@/data/curriculum'
+import { WEEKS, getChaptersByWeek, getWeekDateRange } from '@/data/curriculum'
 import type { ProgressStatus } from '@/types'
 
 interface ProgressMatrixTableProps {
@@ -46,7 +46,7 @@ export function ProgressMatrixTable({ getStatus, toggleStatus }: ProgressMatrixT
                     colSpan={MEMBERS.length + 1}
                     className="px-3 py-1.5 text-xs font-semibold text-foreground"
                   >
-                    {week}주차
+                    {week}주차 <span className="font-normal text-muted-foreground">({getWeekDateRange(week)})</span>
                   </td>
                 </tr>
                 {chapters.map((chapter) => (
